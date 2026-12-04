@@ -1738,7 +1738,8 @@ function bindSimilarityModalEvents(root, seasonId, imageId) {
 // 練習生カード (subpanel-grid)
 // =========================================================================
 
-function traineeCard(trainee, season, urlTemplate, debutCap = 11) {
+// votesUnit: data/<season>.json の votes_unit。SHINSEKAI の最終値は票数ではなく加重ポイントなので 'pt'
+function traineeCard(trainee, season, urlTemplate, debutCap = 11, votesUnit = 'votes') {
   const img = buildImageUrl(urlTemplate, trainee);
   const cfg = SEASON_CONFIG[season] || {};
   const debuted = trainee.debuted === true;
@@ -1783,7 +1784,7 @@ function traineeCard(trainee, season, urlTemplate, debutCap = 11) {
         <div class="text-[10px] sm:text-xs text-gray-500 truncate font-display">${nameRomaji}</div>
         ${stageName}
         ${typeof votes === 'number'
-          ? `<div class="text-[10px] sm:text-xs text-gray-600 mt-1 font-display">${fmt(votes)} <span class="text-gray-400">votes</span></div>`
+          ? `<div class="text-[10px] sm:text-xs text-gray-600 mt-1 font-display"${votesUnit === 'pt' ? ' title="最終ポイント (国内70%・グローバル30%の加重)"' : ''}>${fmt(votes)} <span class="text-gray-400">${votesUnit === 'pt' ? 'pt' : 'votes'}</span></div>`
           : ''}
         ${(trainee.level_test || trainee.re_evaluation || trainee.level_test_team || trainee.group_battle || trainee.position_battle || trainee.concept_battle || trainee.debut_evaluation)
           ? `<div class="eval-block mt-1 pt-1 border-t border-gray-100 text-[10px] sm:text-[11px] text-gray-600 leading-tight space-y-0.5">
@@ -1887,7 +1888,7 @@ function buildPanel(panelId, data) {
       </div>
 
       <div class="trainee-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 gap-3 sm:gap-4">
-        ${trainees.map(t => traineeCard(t, panelId, urlTemplate, debutCap)).join('')}
+        ${trainees.map(t => traineeCard(t, panelId, urlTemplate, debutCap, data.votes_unit)).join('')}
       </div>
       <p class="empty-msg hidden text-center py-12 text-gray-400 text-sm">該当する練習生が見つかりません</p>
     </div>
