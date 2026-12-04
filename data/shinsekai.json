@@ -53,8 +53,9 @@
   "ongoing": false,
   "last_updated_episode": "FINAL (2026-06-06)",
   "debut_count": 12,
+  "votes_unit": "pt",
   "image_url_template": "https://produce101.jp/static/produce101audition/profile/env7uixvQmE8yymQYP/profile/{image_id}.jpg",
-  "notes": "Voting system: National Producer votes (70%) + SEKAI Producer votes (30%); the Global Ranker track used inverted weights (30%/70%). FINAL (2026-06-06, live broadcast at Tokyo Metropolitan Gymnasium) decided the 12-member debut group KO1KEYZ (コイキーズ). rank and rank_history.rcF reflect the final ranking 1-22 of the 22 finalists. Debut (top 12, debuted:true): katodaiki, yadayoshiki, parksiyoung, ohshinhaeng, gotoyuki, yanagiyaissa, onokeito, abeyura, iizukaryoga, sugiyamaryuji, teruikosuke, hamadatowa. tanakamaki was bumped from rank 22 to 23: he was eliminated at RC3 (rc3=22), but the 22 finalists now occupy ranks 1-22 and koshimizuren (Global Ranker, rc3=23) advanced to finish 20th, vacating rank 23 — this keeps ranks unique (the completed-season invariant). KINARI (kenmotsukinari) withdrew after concept evaluation (2026-05-25) and remains the only trainee with rank:null. Other eliminated trainees keep their last observed rank (rc3 / rc2 / rc1).",
+  "notes": "Voting system: National Producer votes (70%) + SEKAI Producer votes (30%); the Global Ranker track used inverted weights (30%/70%). FINAL (2026-06-06, live broadcast at Tokyo Metropolitan Gymnasium) decided the 12-member debut group KO1KEYZ (コイキーズ). rank and rank_history.rcF reflect the final ranking 1-22 of the 22 finalists. Debut (top 12, debuted:true): katodaiki, yadayoshiki, parksiyoung, ohshinhaeng, gotoyuki, yanagiyaissa, onokeito, abeyura, iizukaryoga, sugiyamaryuji, teruikosuke, hamadatowa. tanakamaki was bumped from rank 22 to 23: he was eliminated at RC3 (rc3=22), but the 22 finalists now occupy ranks 1-22 and koshimizuren (Global Ranker, rc3=23) advanced to finish 20th, vacating rank 23 — this keeps ranks unique (the completed-season invariant). KINARI (kenmotsukinari) withdrew after concept evaluation (2026-05-25) and remains the only trainee with rank:null. Other eliminated trainees keep their last observed rank (rc3 / rc2 / rc1). votes_final (top 12 only) is the FINAL score announced on 2026-06-06: weighted points (domestic 70% / global 30%), not raw votes, hence votes_unit \"pt\"; total votes cast in the FINAL were 6,983,025. Ranks 13-22 had no published score. Source: Lemino official FINAL report (lemino.docomo.ne.jp/leminonews/articles/produce-101-japan-shinsekai-final-official-report). debut_evaluation: the 22 finalists split into the original songs \"Go Go\" and \"BORN TO BE\" (11 each), per utaten.com/specialArticle/index/9817 and ja.wikipedia.",
   "trainees": [
     {
       "rank": 4,
@@ -88,6 +89,10 @@
         "song": "BLACK ANGEL",
         "team": "BLACK ANGEL",
         "result": "win"
+      },
+      "votes_final": 481415,
+      "debut_evaluation": {
+        "song": "BORN TO BE"
       }
     },
     {
@@ -125,6 +130,10 @@
         "song": "BLACK ANGEL",
         "team": "BLACK ANGEL",
         "result": "win"
+      },
+      "votes_final": 407595,
+      "debut_evaluation": {
+        "song": "Go Go"
       }
     },
     {
@@ -162,6 +171,10 @@
         "song": "ねこ",
         "team": "ねこ",
         "result": null
+      },
+      "votes_final": 508787,
+      "debut_evaluation": {
+        "song": "Go Go"
       }
     },
     {
@@ -199,6 +212,10 @@
         "song": "Fuego",
         "team": "Fuego",
         "result": null
+      },
+      "votes_final": 381605,
+      "debut_evaluation": {
+        "song": "Go Go"
       }
     },
     {
@@ -236,6 +253,10 @@
         "song": "BLACK ANGEL",
         "team": "BLACK ANGEL",
         "result": "win"
+      },
+      "votes_final": 404949,
+      "debut_evaluation": {
+        "song": "BORN TO BE"
       }
     },
     {
@@ -270,6 +291,10 @@
         "song": "BLACK ANGEL",
         "team": "BLACK ANGEL",
         "result": "win"
+      },
+      "votes_final": 498627,
+      "debut_evaluation": {
+        "song": "Go Go"
       }
     },
     {
@@ -307,6 +332,9 @@
         "song": "Fuego",
         "team": "Fuego",
         "result": null
+      },
+      "debut_evaluation": {
+        "song": "BORN TO BE"
       }
     },
     {
@@ -344,6 +372,10 @@
         "song": "DREAMER",
         "team": "DREAMER",
         "result": null
+      },
+      "votes_final": 417479,
+      "debut_evaluation": {
+        "song": "BORN TO BE"
       }
     },
     {
@@ -381,6 +413,10 @@
         "song": "BLACK ANGEL",
         "team": "BLACK ANGEL",
         "result": "win"
+      },
+      "votes_final": 470789,
+      "debut_evaluation": {
+        "song": "Go Go"
       }
     },
     {
@@ -418,6 +454,10 @@
         "song": "ねこ",
         "team": "ねこ",
         "result": null
+      },
+      "votes_final": 537456,
+      "debut_evaluation": {
+        "song": "Go Go"
       }
     },
     {
@@ -455,6 +495,9 @@
         "song": "DREAMER",
         "team": "DREAMER",
         "result": null
+      },
+      "debut_evaluation": {
+        "song": "Go Go"
       }
     },
     {
@@ -492,6 +535,10 @@
         "song": "KICK",
         "team": "KICK",
         "result": null
+      },
+      "votes_final": 390614,
+      "debut_evaluation": {
+        "song": "Go Go"
       }
     },
     {
@@ -529,6 +576,9 @@
         "song": "ねこ",
         "team": "ねこ",
         "result": null
+      },
+      "debut_evaluation": {
+        "song": "Go Go"
       }
     },
     {
@@ -566,6 +616,10 @@
         "song": "Fuego",
         "team": "Fuego",
         "result": null
+      },
+      "votes_final": 378536,
+      "debut_evaluation": {
+        "song": "BORN TO BE"
       }
     },
     {
@@ -603,6 +657,10 @@
         "song": "DREAMER",
         "team": "DREAMER",
         "result": null
+      },
+      "votes_final": 408598,
+      "debut_evaluation": {
+        "song": "BORN TO BE"
       }
     },
     {
@@ -640,6 +698,9 @@
         "song": "DREAMER",
         "team": "DREAMER",
         "result": null
+      },
+      "debut_evaluation": {
+        "song": "Go Go"
       }
     },
     {
@@ -677,6 +738,9 @@
         "song": "BLACK ANGEL",
         "team": "BLACK ANGEL",
         "result": "win"
+      },
+      "debut_evaluation": {
+        "song": "BORN TO BE"
       }
     },
     {
@@ -714,6 +778,9 @@
         "song": "KICK",
         "team": "KICK",
         "result": null
+      },
+      "debut_evaluation": {
+        "song": "BORN TO BE"
       }
     },
     {
@@ -751,6 +818,9 @@
         "song": "DREAMER",
         "team": "DREAMER",
         "result": null
+      },
+      "debut_evaluation": {
+        "song": "BORN TO BE"
       }
     },
     {
@@ -788,6 +858,9 @@
         "song": "KICK",
         "team": "KICK",
         "result": null
+      },
+      "debut_evaluation": {
+        "song": "BORN TO BE"
       }
     },
     {
@@ -823,7 +896,10 @@
         "team": "Fuego",
         "result": null
       },
-      "global_ranker": true
+      "global_ranker": true,
+      "debut_evaluation": {
+        "song": "BORN TO BE"
+      }
     },
     {
       "rank": 23,
@@ -897,7 +973,10 @@
         "team": "ねこ",
         "result": null
       },
-      "global_ranker": true
+      "global_ranker": true,
+      "debut_evaluation": {
+        "song": "Go Go"
+      }
     },
     {
       "rank": 24,

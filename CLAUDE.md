@@ -136,7 +136,7 @@ JavaScript を実行しないクローラー (GPTBot / ClaudeBot / PerplexityBot
 `data/*.json` は同じトップレベル構造だが、`trainees[]` 要素の形が **シーズンによって微妙に違う**:
 
 - **Season 1 / 2 / THE GIRLS**: `{ rank, name_jp, name_romaji, image_id, votes_final, debuted, eliminated_at }` — 完結済みシーズン。`debuted: true` が Top 11 と一致。`image_id` は公式 CDN のファイル名 (拡張子無し) なので、新規追加時は curl で 200 を返すか必ず検証 (タイポは画像 404 と rank-graph API 空応答の両方を招く)。
-- **SHINSEKAI**: `{ rank, name_jp, name_romaji, stage_name, image_id, debuted, ongoing_rank, global_ranker? }` — **完結 (FINAL 2026-06-06)**。`votes_final` / `eliminated_at` なし、代わりに `stage_name` (カード下部に小さく表示) と `ongoing_rank` (放送中のファイナル進出フラグ、現在は履歴的・app.js 未使用) を持つ。RC3 で Top 20 main + Global Ranker 2 名 = 22 人がファイナル進出し、FINAL で 1〜22 位に再採番された (Top 12 = `debuted: true`)。`ongoing_rank` / `global_ranker` は app.js では参照されないデータ専用フィールド。
+- **SHINSEKAI**: `{ rank, name_jp, name_romaji, stage_name, image_id, debuted, ongoing_rank, global_ranker?, votes_final? }` — **完結 (FINAL 2026-06-06)**。`eliminated_at` なし。`votes_final` は FINAL で発表された Top 12 だけ (13〜22 位は未発表) で、**票数ではなく加重ポイント** (国内 70%・グローバル 30%)。トップレベル `votes_unit: "pt"` がそれを示し、カードは `pt`、静的ページの列見出しは「最終ポイント」になる (省略時は `votes` / 「最終得票数」)。代わりに `stage_name` (カード下部に小さく表示) と `ongoing_rank` (放送中のファイナル進出フラグ、現在は履歴的・app.js 未使用) を持つ。RC3 で Top 20 main + Global Ranker 2 名 = 22 人がファイナル進出し、FINAL で 1〜22 位に再採番された (Top 12 = `debuted: true`)。`ongoing_rank` / `global_ranker` は app.js では参照されないデータ専用フィールド。
   - **`rank` 復元ポリシー** (commits `106e8a3` / `112fe55`): 脱落者は **最終観測順位を `rank` に保持** する規約 — RC3 脱落者は `rank = rank_history.rc3`、RC2 脱落者は `rank = rank_history.rc2`、RC1 脱落者は `rank = rank_history.rc1`。これによりカードバッジに数字 (濃グレー帯) が出続け、`-` 表示にはならない。
   - **`rank: null` は辞退者のみ**: 唯一の例外は KINARI (`kenmotsukinari`)。コンセプト評価後 (2026-05-25) に辞退、`rc2=4` 時点で離脱したため最終観測順位を残すと「4位」と誤解させるので意図的に `rank: null` に。トップレベル `notes` に辞退の事実を追記する規約 (専用フィールドなし)。**新たな辞退者が出た場合は、その時点で上位にいたかどうかで `rank` を null にするか rc-N にするか判断する**。
 
@@ -214,7 +214,7 @@ API はプレーンテキストで「1行目に image_id、2行目以降に各�
 
 ## SHINSEKAI 更新運用
 
-**完結済み (FINAL 2026-06-06、デビュー組 KO1KEYZ)**。`ongoing: false`、`rank`/`rank_history.rcF` は最終順位 1〜22、Top 12 が `debuted: true`。以下は放送中だった当時の更新手順 (アーカイブ目的で保持。完結後の唯一の追記候補は公式が最終票数を公表した場合の `votes_final` と、FINAL 課題曲の `debut_evaluation`)。
+**完結済み (FINAL 2026-06-06、デビュー組 KO1KEYZ)**。`ongoing: false`、`rank`/`rank_history.rcF` は最終順位 1〜22、Top 12 が `debuted: true`。以下は放送中だった当時の更新手順 (アーカイブ目的で保持。完結後の追記候補だった FINAL の `votes_final` (Top 12) と `debut_evaluation` は 2026-12-04 に反映済み)。
 
 放送中は毎週更新が必要だった。`data/shinsekai.json` のみ書き換えれば良い:
 - `last_updated_episode` を更新 (例: `"Episode 9 (2026-05-15)"`)
@@ -227,7 +227,7 @@ API はプレーンテキストで「1行目に image_id、2行目以降に各�
 3. `trainees[].rank` を最新値に同期
 4. 公式サイトの API (`https://produce101.jp/profile/data/?id={image_id}`) を再取得すれば、データポイント数が増えて自動的に最新化される (現状 4 点、最終回後は SEASON 2 と同程度の 8 点になる想定)
 
-最終回後 (実施済み): `ongoing: false` に変更し、22 人のファイナリストに `rank_history.rcF` (最終順位) を追記して `rank` を同期、`debuted: true` を Top `debut_count` (12) にセット、`debut_group: "KO1KEYZ"` を記入。**順位重複の解消**: ファイナリストが 1〜22 を占めるため、RC3 脱落で `rank=22` だった tanakamaki を 23 に繰り上げ (小清水蓮が Global Ranker で勝ち上がり最終 20 位 → 23 位が空く)。完結済み 3 シーズン共通の「順位重複なし」不変条件を維持するための判断 (commit はこの更新)。`votes_final` はランクグラフ API が票数を返さないため未取り込み (公式が公表すれば後日追加)。
+最終回後 (実施済み): `ongoing: false` に変更し、22 人のファイナリストに `rank_history.rcF` (最終順位) を追記して `rank` を同期、`debuted: true` を Top `debut_count` (12) にセット、`debut_group: "KO1KEYZ"` を記入。**順位重複の解消**: ファイナリストが 1〜22 を占めるため、RC3 脱落で `rank=22` だった tanakamaki を 23 に繰り上げ (小清水蓮が Global Ranker で勝ち上がり最終 20 位 → 23 位が空く)。完結済み 3 シーズン共通の「順位重複なし」不変条件を維持するための判断 (commit はこの更新)。`votes_final` はランクグラフ API が票数を返さないので、2026-12-04 に Lemino 公式レポートの FINAL 発表値 (Top 12、加重ポイント) を手で入れた。英語版 Wikipedia は 9 位 (飯塚亮賀) を 404,999 としているが、Lemino・日本語版 Wikipedia・Seventeen が 404,949 で一致するのでそちらを採用。FINAL の `debut_evaluation` は `Go Go` / `BORN TO BE` の 11 人ずつ (utaten と日本語版 Wikipedia で一致)。
 
 ## 既知のリスク
 

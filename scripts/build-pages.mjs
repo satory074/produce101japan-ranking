@@ -223,7 +223,7 @@ function panelBlock(season) {
         "ローマ字",
         ...(hasStage ? ["芸名"] : []),
         "デビュー",
-        ...(hasVotes ? ["最終得票数"] : []),
+        ...(hasVotes ? [d.votes_unit === "pt" ? "最終ポイント" : "最終得票数"] : []), // SHINSEKAI は加重ポイント (votes_unit: "pt")
         ...FIXED_COLS.map((c) => c.label),
         ...milestones.map((m) => m.label),
     ];
